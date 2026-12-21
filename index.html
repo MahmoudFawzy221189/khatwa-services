@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطوة — خدمات مبيعات للمناديب والمناطق</title>
+<meta name="description" content="أربع خدمات مبيعات: تحليل مبيعات شهرية وتقرير إداري، لوحة متابعة للمناديب والمناطق، خطة توزيع وتغطية، ودليل زيارة الصيدلية. سعر ومدة تسليم مكتوبين لكل خدمة.">
+<meta name="theme-color" content="#0E0E10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E10'/%3E%3Cpath d='M20 44V20h7v17h17v7z' fill='%23E4611E'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0E0E10;
+    --ink-2:#1B1B1F;
+    --orange:#E4611E;
+    --orange-soft:#FCEDE3;
+    --paper:#FFFFFF;
+    --cream:#FAF7F2;
+    --line:#E6E0D8;
+    --muted:#6D6A65;
+    --radius:18px;
+    --font:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:17px;
+    line-height:1.8;
+    text-align:right;
+  }
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 18px}
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  .site-head{
+    background:var(--ink);
+    color:#fff;
+    padding:14px 0;
+  }
+  .site-head .wrap{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--orange);
+    display:flex;align-items:center;justify-content:center;flex:none;
+    font-weight:700;font-size:19px;color:#0E0E10;
+  }
+  .brand-name{font-size:20px;font-weight:700;letter-spacing:0}
+  .brand-sub{font-size:13px;color:#B9B4AC;margin-top:-4px}
+  .head-note{margin-inline-start:auto;font-size:13px;color:#B9B4AC}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--ink);
+    color:#fff;
+    padding:34px 0 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset-inline-start:-90px;top:-110px;
+    width:320px;height:320px;border-radius:50%;
+    border:1px solid rgba(228,97,30,.35);
+    pointer-events:none;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset-inline-start:10px;top:-40px;
+    width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, rgba(228,97,30,.22), rgba(228,97,30,0) 70%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-block;
+    background:rgba(228,97,30,.14);
+    color:#F4A277;
+    border:1px solid rgba(228,97,30,.35);
+    border-radius:999px;
+    padding:4px 14px;
+    font-size:13px;
+    margin-bottom:16px;
+  }
+  h1{
+    font-size:29px;
+    line-height:1.45;
+    margin:0 0 12px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .lede{
+    margin:0;
+    color:#CFCAC2;
+    font-size:16.5px;
+    max-width:34em;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:14px;padding:13px 22px;font-size:16px;font-weight:700;
+    text-decoration:none;border:1px solid transparent;line-height:1.2;
+  }
+  .btn-primary{background:var(--orange);color:#160B05}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+
+  /* ---------- audience strip ---------- */
+  .audience{background:var(--ink-2);color:#CFCAC2;padding:14px 0;font-size:14.5px}
+  .audience .wrap{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .audience b{color:#fff;font-weight:600}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--orange);display:inline-block}
+
+  /* ---------- sections ---------- */
+  section{padding:38px 0}
+  .sec-title{font-size:23px;margin:0 0 6px;font-weight:700;line-height:1.5}
+  .sec-note{margin:0 0 22px;color:var(--muted);font-size:15px}
+
+  /* ---------- service cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px 18px;
+    position:relative;
+  }
+  .card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .num{
+    flex:none;width:34px;height:34px;border-radius:10px;
+    background:var(--orange-soft);color:#A8410D;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:16px;margin-top:3px;
+  }
+  .card h3{font-size:19px;margin:0;line-height:1.55;font-weight:700}
+  .card p.desc{margin:0 0 14px;color:#3C3A36;font-size:16px}
+  .deliver-label{
+    font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600;
+  }
+  ul.deliver{list-style:none;margin:0 0 16px;padding:0}
+  ul.deliver li{
+    position:relative;padding-inline-start:22px;margin-bottom:7px;
+    font-size:15.5px;color:#2C2A27;line-height:1.7;
+  }
+  ul.deliver li::before{
+    content:"";
+    position:absolute;inset-inline-start:2px;top:.62em;
+    width:10px;height:10px;border-radius:3px;
+    background:var(--orange);
+    opacity:.9;
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:8px;border-top:1px dashed var(--line);padding-top:14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#F7F4EF;border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;font-size:14.5px;color:#3C3A36;
+  }
+  .pill b{font-weight:700;color:var(--ink)}
+  .pill.price{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pill.price b{color:#fff}
+  .pill.price span.unit{color:#C9C4BC;font-weight:400}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:st}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:15px 16px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .step .n{
+    flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:4px;
+  }
+  .step p{margin:0;font-size:15.5px;color:#2C2A27}
+
+  /* ---------- faq ---------- */
+  .faq{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  details{border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:0}
+  summary{
+    cursor:pointer;padding:16px 18px;font-weight:600;font-size:16px;
+    list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";color:var(--orange);font-size:22px;line-height:1;font-weight:400;
+  }
+  details[open] summary::after{content:"−"}
+  details .ans{padding:0 18px 16px;color:#3C3A36;font-size:15.5px}
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--ink);color:#fff;border-radius:22px;padding:28px 20px;text-align:center;
+  }
+  .contact h2{font-size:22px;margin:0 0 8px;line-height:1.5}
+  .contact p{color:#CFCAC2;margin:0 auto 20px;max-width:32em;font-size:15.5px}
+  .contact .btn{width:100%;max-width:340px;margin:0 auto;padding:15px 22px}
+  .contact .fine{color:#8F8A83;font-size:13px;margin:14px 0 0}
+
+  /* ---------- footer ---------- */
+  footer{padding:26px 0 34px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+
+  /* ---------- mobile sticky cta ---------- */
+  .sticky-cta{display:none}
+  @media (max-width:719px){
+    .sticky-cta{
+      display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;
+      background:rgba(250,247,242,.94);
+      backdrop-filter:blur(8px);
+      border-top:1px solid var(--line);
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-cta a{
+      display:flex;align-items:center;justify-content:center;
+      background:var(--orange);color:#160B05;text-decoration:none;
+      border-radius:14px;padding:13px 18px;font-weight:700;font-size:16px;
+    }
+    body{padding-bottom:78px}
+  }
+
+  /* ---------- tablet / desktop ---------- */
+  @media (min-width:720px){
+    body{font-size:17.5px}
+    .wrap{padding:0 28px}
+    .hero{padding:52px 0 60px}
+    h1{font-size:40px;line-height:1.35;max-width:20em}
+    .lede{font-size:18px}
+    section{padding:52px 0}
+    .sec-title{font-size:28px}
+    .cards{grid-template-columns:1fr 1fr;gap:18px}
+    .card{padding:24px 22px 20px}
+    .steps{grid-template-columns:1fr 1fr;gap:14px}
+    .contact{padding:40px 32px}
+    .contact .btn{width:auto;min-width:320px}
+    .brand-name{font-size:22px}
+  }
+  @media (min-width:1000px){
+    .cards{gap:20px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .btn{transition:background-color .15s ease, transform .15s ease}
+    .btn-primary:hover{background:#F0722F}
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">خ</div>
+    <div>
+      <div class="brand-name">خطوة</div>
+      <div class="brand-sub">خدمات مبيعات ميدانية</div>
+    </div>
+    <div class="head-note">أسعار ومدة تسليم مكتوبة</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">أربع خدمات · تسليم في ٣ إلى ٤ أيام عمل</span>
+    <h1>خدمات مبيعات تخلّي أرقامك ومناديبك واضحين</h1>
+    <p class="lede">
+      تحليل مبيعاتك الشهرية، لوحة متابعة للمناديب والمناطق، خطة توزيع وتغطية، ودليل زيارة الصيدلية.
+      كل خدمة مكتوب فيها إيه اللي بتستلمه، ومدة التسليم، والسعر. مفيش وعود بأرقام — الشغل نفسه هو اللي بيتسلّم.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#services">شوف الخدمات والأسعار</a>
+      <a class="btn btn-ghost" href="#contact">ابعت رسالة</a>
+    </div>
+  </div>
+</div>
+
+<div class="audience">
+  <div class="wrap">
+    <b>لمين:</b>
+    <span>شركات الأدوية والمستحضرات الطبية</span><span class="dot"></span>
+    <span>موزعي مستحضرات التجميل</span><span class="dot"></span>
+    <span>أي شركة عندها مناديب بزيارات ميدانية</span>
+  </div>
+</div>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2 class="sec-title">الخدمات الأربع</h2>
+      <p class="sec-note">الأسعار بالجنيه المصري، والسعر لكل خدمة على حدة.</p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-top">
+            <div class="num">١</div>
+            <h3>تحليل مبيعات شهرية وتقرير إداري</h3>
+          </div>
+          <p class="desc">
+            هاخد ملف مبيعاتك الخام وأرجعلك ملف منظم وتقرير صفحة واحدة تقدر تعرضه على الإدارة أو تتصرف على أساسه.
+          </p>
+          <p class="deliver-label">إيه اللي بتستلمه</p>
+          <ul class="deliver">
+            <li>ملف جداول بيانات منظم، وأسماء الصيدليات والمناديب والمناطق موحّدة.</li>
+            <li>إجمالي المبيعات والنمو أو التراجع مقارنة بالفترة اللي قبلها.</li>
+            <li>أعلى ١٠ صيدليات وأضعف ١٠، وأداء كل مندوب وعدد زياراته ومتوسط مبيعات الزيارة.</li>
+            <li>توزيع المبيعات على المناطق، وتقرير صفحة واحدة بأهم ٥ ملاحظات و٣ قرارات مقترحة.</li>
+          </ul>
+          <div class="meta">
+            <span class="pill">المدة <b>٣ أيام عمل</b></span>
+            <span class="pill price">السعر <b>١٠٨٠</b> <span class="unit">ج.م</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="num">٢</div>
+            <h3>لوحة متابعة تفاعلية للمناديب والمناطق</h3>
+          </div>
+          <p class="desc">
+            لوحة واحدة بدل عشرين تقرير: تختار الشهر أو المندوب أو المنطقة، وكل الأرقام والرسوم تتغير معاك.
+          </p>
+          <p class="deliver-label">إيه اللي بتستلمه</p>
+          <ul class="deliver">
+            <li>ملف جداول بيانات فيه صفحة بيانات منظمة، تضيف عليها كل شهر بنفس الأعمدة.</li>
+            <li>لوحة فيها المبيعات وعدد الزيارات ومتوسط مبيعات الزيارة ونسبة التحصيل والمقارنة بالشهر السابق.</li>
+            <li>رسوم بيانية للمناديب والمناطق وأعلى الصيدليات، وفلاتر بالشهر والمندوب والمنطقة.</li>
+            <li>صفحة تعليمات بالعربي تشرح إزاي تحدّث الملف بنفسك، والملف بيفضل ملكك وتفتحه على أي برنامج جداول بيانات.</li>
+          </ul>
+          <div class="meta">
+            <span class="pill">المدة <b>٤ أيام عمل</b></span>
+            <span class="pill price">السعر <b>١٦٢٠</b> <span class="unit">ج.م</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="num">٣</div>
+            <h3>خطة توزيع وتغطية وخط سير للمناديب</h3>
+          </div>
+          <p class="desc">
+            قايمة عملائك تتحول لخطة تنفّذها من بكرة: مين يزور مين، كل قد إيه، وفي أي يوم.
+          </p>
+          <p class="deliver-label">إيه اللي بتستلمه</p>
+          <ul class="deliver">
+            <li>تقسيم العملاء على مناطق وخطوط سير متوازنة حسب العدد والموقع والأهمية.</li>
+            <li>جدول زيارات شهري لكل مندوب.</li>
+            <li>توزيع المستهدف الشهري على المناديب والمناطق حسب حجم العميل، مش بالتساوي.</li>
+            <li>عدد الزيارات اليومية المطلوبة لكل مندوب، وهل الفريق الحالي كافي ولا محتاج حد إضافي.</li>
+            <li>تقرير يشرح المنطق ورا التقسيم، تقدر تدافع بيه قدام الإدارة.</li>
+          </ul>
+          <div class="meta">
+            <span class="pill">المدة <b>٤ أيام عمل</b></span>
+            <span class="pill price">السعر <b>١٨٩٠</b> <span class="unit">ج.م</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="num">٤</div>
+            <h3>دليل زيارة الصيدلية واستمارة تقييم مندوب</h3>
+          </div>
+          <p class="desc">
+            المندوب الجديد بيضيع أول ٣ شهور في التجربة والخطأ. الدليل ده بيديله مسار مكتوب من أول زيارة، وبيديك استمارة تقييم بدل الكلام المرسل.
+          </p>
+          <p class="deliver-label">إيه اللي بتستلمه</p>
+          <ul class="deliver">
+            <li>دليل زيارة خطوة بخطوة: الافتتاحية، عرض المنتج، الرد على أشهر ١٠ اعتراضات، وإغلاق الطلب.</li>
+            <li>قواعد التعامل مع الصيدلي والمساعدين، وترتيب الرف، والتذكير والتوريد.</li>
+            <li>استمارة تقييم زيارة من ١٥ بند بدرجات، تستخدمها في المتابعة الأسبوعية.</li>
+            <li>خطة أول ٣٠ يوم للمندوب الجديد، وكل ده متوافق مع طبيعة سوق المستحضرات الطبية في مصر.</li>
+          </ul>
+          <div class="meta">
+            <span class="pill">المدة <b>٣ أيام عمل</b></span>
+            <span class="pill price">السعر <b>١٣٥٠</b> <span class="unit">ج.م</span></span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="sec-title">إزاي بنشتغل</h2>
+      <p class="sec-note">أربع خطوات، من غير اجتماعات ولا مكالمات طويلة.</p>
+      <div class="steps">
+        <div class="step"><div class="n">١</div><p>تبعت رسالة على الصفحة، وتقوللي الخدمة اللي محتاجها.</p></div>
+        <div class="step"><div class="n">٢</div><p>تبعت الملفات: ملف المبيعات، أو قايمة العملاء، أو تفاصيل فريقك.</p></div>
+        <div class="step"><div class="n">٣</div><p>أراجع البيانات وأقولك الخدمة تنفع ولا لأ قبل ما نبدأ.</p></div>
+        <div class="step"><div class="n">٤</div><p>التسليم في المدة المكتوبة على الخدمة، والملفات بتتبعت على الرسائل.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec-title">أسئلة متكررة</h2>
+      <p class="sec-note">اللي بيتسأل أكتر قبل البدء.</p>
+      <div class="faq">
+        <details open>
+          <summary>بياناتي بتتعامل إزاي؟</summary>
+          <div class="ans">ملفاتك بتستخدم في تنفيذ الخدمة بس. مفيش أي نشر لأي اسم صيدلية أو مندوب أو رقم مبيعات، ولو محتاج تعرض التقرير على حد تاني، الأسماء بتتشال قبل التسليم لو طلبت.</div>
+        </details>
+        <details>
+          <summary>الخدمات دي تنفع لأي نوع شركة؟</summary>
+          <div class="ans">معمولة بالأساس لشركات الأدوية والمستحضرات الطبية وموزعي مستحضرات التجميل، وأي شركة عندها مناديب بزيارات ميدانية لمحلات أو صيدليات.</div>
+        </details>
+        <details>
+          <summary>الملفات بتتسلم بأي شكل؟</summary>
+          <div class="ans">ملفات جداول بيانات شغالة، وتقارير جاهزة للطباعة، ونسخة قابلة للتعديل في خدمة دليل الزيارة. كلها بتتبعت على الرسائل.</div>
+        </details>
+        <details>
+          <summary>السعر ثابت؟</summary>
+          <div class="ans">السعر المكتوب هو سعر الخدمة الأساسية. لو محتاج حاجة زيادة على الخدمة، بتتفق قبل البدء وبتتكتب في الرسائل.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>محتاج خدمة من الأربعة؟</h2>
+        <p>ابعت رسالة على الصفحة، واكتب الخدمة اللي محتاجها وحجم فريقك أو عدد العملاء عندك.</p>
+        <a class="btn btn-primary" href="__FB_URL__" rel="noopener">ابعت رسالة على فيسبوك</a>
+        <p class="fine">مفيش أرقام تليفون على الصفحة — التواصل كله من الرسائل.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>خطوة · خدمات مبيعات ميدانية</span>
+    <span>الأسعار بالجنيه المصري</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="__FB_URL__" rel="noopener">ابعت رسالة على فيسبوك</a>
+</div>
+
+</body>
+</html>
